@@ -8,6 +8,35 @@ const CDN = config.media.cdn_base;
 const formConfig = config.forms['home-form'];
 const webhookUrl = formConfig.webhooks[0];
 
+const pageTitle = 'Gastronomia Premium para Eventos Corporativos em São Paulo | Nambu Eventos';
+const pageDescription = 'Mais de 15 anos de experiência em gastronomia para eventos corporativos em São Paulo. Catering completo e personalizado para confraternizações, jantares e workshops.';
+const siteUrl = `https://${config.domain}/`;
+
+// Dados estruturados da home: WebSite informa ao Google o nome do site
+// (exibido acima do título nos resultados); WebPage descreve a própria página.
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: config.client,
+      alternateName: ['Nambu'],
+      inLanguage: 'pt-BR',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${siteUrl}#webpage`,
+      url: siteUrl,
+      name: pageTitle,
+      description: pageDescription,
+      isPartOf: { '@id': `${siteUrl}#website` },
+      inLanguage: 'pt-BR',
+    },
+  ],
+};
+
 const waFields = [
   { key: 'nome',   type: 'text',  label: 'Pra começar, qual é o seu nome? 😊', placeholder: 'Seu nome' },
   { key: 'tel',    type: 'phone', label: 'Qual é o seu WhatsApp com DDD?', placeholder: '(11) 99999-9999' },
@@ -82,9 +111,10 @@ const solucoes = [
 ---
 
 <Base
-  title="Gastronomia Premium para Eventos Corporativos em São Paulo | Nambu Eventos"
-  description="Mais de 15 anos de experiência em gastronomia para eventos corporativos em São Paulo. Catering completo e personalizado para confraternizações, jantares e workshops."
-  canonical="https://nambueventos.com/"
+  title={pageTitle}
+  description={pageDescription}
+  canonical={siteUrl}
+  jsonLd={homeJsonLd}
   theme="light"
   whatsAppCustomFields={waFields}
   whatsAppFonte="WhatsApp /"
